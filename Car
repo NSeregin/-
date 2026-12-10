@@ -1,0 +1,59 @@
+#include <raylib.h>
+int main() {
+	InitWindow(800, 600, "My first window");
+	SetTargetFPS(60);
+	
+	int x = 0;
+	int y = 0;
+	int speed = 5;
+	while (!WindowShouldClose()) {
+		BeginDrawing();
+		ClearBackground(GREEN);
+		
+		if(IsKeyDown(KEY_D)) {x = x + speed;}
+		if(IsKeyDown(KEY_A)) {x = x - speed;}
+		if(IsKeyDown(KEY_W)) {y = y - speed;}
+		if(IsKeyDown(KEY_S)) {y = y + speed;}
+		if(IsKeyDown(KEY_SPACE)) {x = 0, y = 0;}
+		//ограничения плоскости
+		if (x < -200) x = -200;
+		if (x > GetScreenWidth() - 600)
+			x = GetScreenWidth() - 600;
+		
+		if (y < -170) y = -170;
+		if (y > GetScreenHeight() - 390)
+			y = GetScreenHeight() - 390;
+		//дорога
+		DrawRectangle(0, 200, 800, 200, DARKGRAY);
+		DrawLine(0, 390, 800, 390,  WHITE);
+		DrawLine(0, 210, 800, 210,  WHITE);
+		for(int i = 0; i <= 800; i = i + 100) 
+		{
+			DrawLineEx(
+					   (Vector2){i, 280},
+					   (Vector2){i + 50, 280},
+					   5,
+					   WHITE
+					   );
+		}
+		
+		//кузов
+		DrawRectangle(200 + x, 250 + y, 400, 100, RED);
+		DrawRectangle(250 + x, 170 + y, 300, 100, RED);
+		//окна
+		DrawRectangle(275 + x, 190 + y, 100, 50, BLUE);
+		DrawRectangle(425 + x, 190 + y, 100, 50, BLUE);
+		//шины
+		DrawCircle(280 + x, 350 + y, 40, BLACK);
+		DrawCircle(530 + x, 350 + y, 40, BLACK);
+		//диски
+		DrawCircle(530 + x, 350 + y, 20, GRAY);
+		DrawCircle(280 + x, 350 + y, 20, GRAY);
+		//фары
+		DrawRectangle(570 + x, 260 + y, 30, 15, YELLOW);
+		
+		EndDrawing();
+	}
+	CloseWindow();
+	return 0;
+}
