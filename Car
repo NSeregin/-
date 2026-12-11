@@ -1,25 +1,42 @@
 #include <raylib.h>
+#include <math.h>
+
 int main() {
 	InitWindow(800, 600, "My first window");
-	SetTargetFPS(60);
+	SetTargetFPS(120);
 	
 	int x = 0;
 	int y = 0;
 	int speed = 5;
+	
+	int roadx = 0;
+	int roadspeed = 5;
+	
+	float centerX = 0;
+	float centerY = 0;
+	float radius = 0;
+
+	float ang = 0.0f;
+	float endx = centerX + cosf(ang) * radius;
+	float endy = centerY + sinf(ang) * radius;
 	while (!WindowShouldClose()) {
-		BeginDrawing();
-		ClearBackground(GREEN);
 		
 		if(IsKeyDown(KEY_D)) {x = x + speed;}
 		if(IsKeyDown(KEY_A)) {x = x - speed;}
 		if(IsKeyDown(KEY_W)) {y = y - speed;}
 		if(IsKeyDown(KEY_S)) {y = y + speed;}
 		if(IsKeyDown(KEY_SPACE)) {x = 0, y = 0;}
+		
+		roadx = roadx - roadspeed;
+		
+		
+		BeginDrawing();
+		ClearBackground(GREEN);
+		
 		//ограничения плоскости
 		if (x < -200) x = -200;
 		if (x > GetScreenWidth() - 600)
 			x = GetScreenWidth() - 600;
-		
 		if (y < -170) y = -170;
 		if (y > GetScreenHeight() - 390)
 			y = GetScreenHeight() - 390;
@@ -30,11 +47,11 @@ int main() {
 		for(int i = 0; i <= 800; i = i + 100) 
 		{
 			DrawLineEx(
-					   (Vector2){i, 280},
-					   (Vector2){i + 50, 280},
-					   5,
-					   WHITE
-					   );
+						(Vector2){i, 280},
+					    (Vector2){i + 50, 280},
+					    5,
+					    WHITE
+					    );
 		}
 		
 		//кузов
